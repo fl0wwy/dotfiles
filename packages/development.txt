@@ -1,0 +1,4 @@
+base-devel
+gdb
+python
+python-pip

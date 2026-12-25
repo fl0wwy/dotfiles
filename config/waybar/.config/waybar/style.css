@@ -1,0 +1,153 @@
+@define-color bg       #111111;
+@define-color fg       #dedede;
+@define-color border   #383838;
+@define-color muted    #555555;
+@define-color accent   #dedede;
+@define-color hover    #252525;
+
+* {
+    font-family: "Inter", "Symbols Nerd Font", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @fg;
+}
+
+/* Workspaces */
+
+#workspaces {
+    background: @bg;
+    border: 1px solid @border;
+    border-radius: 2px;
+}
+
+#workspaces button {
+    min-width: 20px;
+    padding: 0 3px;
+
+    background: transparent;
+    color: @fg;
+
+    border-right: 1px solid @border;
+
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button:last-child {
+    border-right: none;
+}
+
+#workspaces button.empty {
+    color: @muted;
+}
+
+#workspaces button.active {
+    background: @accent;
+    color: @bg;
+}
+
+#workspaces button:hover {
+    background: @hover;
+}
+
+#workspaces button.active:hover {
+    background: @accent;
+}
+
+#workspaces button.urgent {
+    color: #e07070;
+}
+
+/* Independent modules */
+
+#clock,
+#idle_inhibitor,
+#mpris {
+    background: @bg;
+    border: 1px solid @border;
+    border-radius: 2px;
+    padding: 0 7px;
+}
+
+#mpris {
+    color: #888888;
+}
+
+/* Connected system modules */
+
+#system {
+    background: @bg;
+    border: 1px solid @border;
+    border-radius: 2px;
+}
+
+#network,
+#tray,
+#pulseaudio,
+#cpu,
+#memory {
+    background: transparent;
+    padding: 0 6px;
+    border-right: 1px solid @border;
+}
+
+#memory {
+    border-right: none;
+}
+
+#pulseaudio.muted,
+#network.disconnected{
+    color: @muted;
+}
+
+/* Hover states */
+
+#network:hover,
+#pulseaudio:hover,
+#idle_inhibitor:hover,
+#mpris:hover {
+    background: @hover;
+}
+
+/* Tooltips */
+
+tooltip {
+    background: @bg;
+    border: 1px solid @border;
+    border-radius: 2px;
+}
+
+tooltip label {
+    color: @fg;
+    padding: 4px;
+}
+
+#workspaces,
+#system,
+#clock,
+#idle_inhibitor,
+#mpris {
+    border-radius: 6px;
+}
+
+#workspaces button:first-child {
+    border-radius: 5px 0 0 5px;
+}
+
+#workspaces button:last-child {
+    border-radius: 0 5px 5px 0;
+}
+
+#memory {
+    border-radius: 0 5px 5px 0;
+}

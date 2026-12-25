@@ -1,0 +1,58 @@
+
+add_newline = true
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$c\
+$rust\
+$python\
+$java\
+$cmd_duration\
+$line_break\
+$character"""
+
+[directory]
+style = "bold #dedede"
+truncation_length = 4
+truncate_to_repo = false
+format = "[$path]($style) "
+
+[git_branch]
+symbol = " "
+style = "#8eae8e"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#c5b58a"
+format = "[$all_status$ahead_behind]($style) "
+
+[character]
+success_symbol = "[❯](#dedede)"
+error_symbol = "[❯](#c97c7c)"
+
+[c]
+symbol = " "
+style = "#829bbd"
+format = "[$symbol($version)]($style) "
+
+[rust]
+symbol = " "
+style = "#c5b58a"
+format = "[$symbol($version)]($style) "
+
+[python]
+symbol = " "
+style = "#c5b58a"
+format = "[$symbol($version )($virtualenv)]($style) "
+
+[java]
+symbol = " "
+style = "#c97c7c"
+format = "[$symbol($version)]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "#888888"
+format = "[$duration]($style) "
